@@ -472,6 +472,7 @@ const PHOTOS = {
   'Cadeira extensora': 'cadeira-extensora.jpg',
   'Panturrilha em pé com halteres': 'halter.jpg',
   'Prancha (30 segundos)': 'prancha.jpg',
+  'Abdominal na máquina': 'abdominal.jpg',
 };
 
 function openPhoto(name) {
@@ -629,6 +630,7 @@ function buildDefaults() {
     mk('Rosca bíceps em pé', 3, 10, 0),
     mk('Leg press 45°', 3, 10, 0),
     mk('Panturrilha sentado', 3, 10, 0),
+    mk('Abdominal na máquina', 3, 20, 0),
   ];
 }
 
@@ -655,7 +657,7 @@ let plan2cache = null;
 let dataReady = false; // a troca de plano só vale depois que os dados terminam de carregar
 
 // Nomes dos exercícios do Plano 1 — usados para detectar um Plano 2 salvo errado.
-const PLAN1_NAMES = ['Back Extension (lombar)', 'Dip Machine (tríceps/peito)', 'Lat Pull Down (puxada costas)', 'Tríceps na polia (mesma máquina do Lat Pull Down)', 'Rosca bíceps em pé', 'Leg press 45°', 'Panturrilha', 'Panturrilha sentado'];
+const PLAN1_NAMES = ['Back Extension (lombar)', 'Dip Machine (tríceps/peito)', 'Lat Pull Down (puxada costas)', 'Tríceps na polia (mesma máquina do Lat Pull Down)', 'Rosca bíceps em pé', 'Leg press 45°', 'Panturrilha', 'Panturrilha sentado', 'Abdominal na máquina'];
 
 function renderPlanSwitch() {
   document.getElementById('plan1Btn').disabled = false;
