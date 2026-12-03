@@ -458,7 +458,9 @@ const PHOTOS = {
   'Dip Machine (tríceps/peito)': 'dip-machine.jpg',
   'Lat Pull Down (puxada costas)': 'lat-pull-down.jpg',
   'Tríceps na polia (mesma máquina do Lat Pull Down)': 'lat-pull-down.jpg',
-  'Rosca bíceps em pé': 'halter.jpg',
+  'Rosca bíceps em pé': 'rosca-biceps-barra-ez.jpg',
+  'Rosca bíceps em pé com barra EZ': 'rosca-biceps-barra-ez.jpg',
+  'Tríceps na polia com corda': 'triceps-corda.jpg',
   'Leg press 45°': 'leg-press.jpg',
   'Panturrilha sentado': 'calf-raise.jpg',
   'Panturrilha': 'panturrilha.jpg',
@@ -634,18 +636,17 @@ function buildDefaults() {
   ];
 }
 
-// ---- Plano 2 (tudo novo) — ids fixos para os checks e os últimos pesos persistirem ----
+// ---- Plano 2 (treino de 02/12/2026) — ids fixos para os checks e os últimos pesos persistirem ----
 function buildPlan2Defaults() {
   const mk = (id, name, sets, reps, weight) => ({ id, name, sets, reps, weight });
   return [
-    mk('p2-extensora', 'Cadeira extensora', 3, 12, 35),
-    mk('p2-flexora', 'Cadeira flexora', 3, 12, 30),
+    mk('p2-rosca-ez', 'Rosca bíceps em pé com barra EZ', 3, 10, 0),
     mk('p2-supino', 'Supino na máquina', 3, 10, 45),
     mk('p2-remada', 'Remada', 3, 10, 45),
-    mk('p2-desenvolvimento', 'Desenvolvimento com halteres', 3, 10, 9),
-    mk('p2-ponte', 'Ponte de glúteo com barra', 3, 12, 25),
+    mk('p2-legpress', 'Leg press 45°', 3, 10, 0),
+    mk('p2-triceps-corda', 'Tríceps na polia com corda', 3, 10, 0),
+    mk('p2-abdominal-solo', 'Abdominal no solo', 3, 20, 0),
     mk('p2-panturrilha', 'Panturrilha em pé com halteres', 3, 15, 11),
-    mk('p2-prancha', 'Prancha (30 segundos)', 3, 30, 0),
   ];
 }
 
@@ -665,7 +666,7 @@ function renderPlanSwitch() {
   document.getElementById('plan1Btn').classList.toggle('active', activePlan === 'plan1');
   document.getElementById('plan2Btn').classList.toggle('active', activePlan === 'plan2');
   document.getElementById('planNote').textContent = activePlan === 'plan2'
-    ? 'Plano 2 — tudo novo: nenhum exercício do Plano 1. Salvo neste aparelho.'
+    ? 'Plano 2 — treino de 02/12: bíceps, supino, remada, leg press, tríceps, abdominal e panturrilha. Salvo neste aparelho.'
     : 'Mesmo treino de força todos os dias, com esteira no aquecimento e no final.';
 }
 
@@ -925,9 +926,16 @@ async function loadUserData() {
   const savedP2 = await storage.get('exercisesFlat2_' + currentUser);
   // Se o Plano 2 salvo for na verdade a lista do Plano 1 (um toque durante o
   // carregamento, numa versão anterior, salvou errado), descarta e recria o Plano 2.
-  if (savedP2 && savedP2.length && !savedP2.some(e => PLAN1_NAMES.includes(e.name))) {
+  // (todos os nomes do Plano 1: o Plano 2 novo compartilha 'Leg press 45°' com o Plano 1.)
+  if (savedP2 && savedP2.length && !savedP2.every(e => PLAN1_NAMES.includes(e.name))) {
     plan2cache = savedP2;
   } else {
+    plan2cache = buildPlan2Defaults();
+    await storage.set('exercisesFlat2_' + currentUser, plan2cache);
+  }
+  // Novo Plano 2 (treino de 02/12/2026, pedido do José): substitui a lista antiga
+  // (cadeira extensora/flexora, desenvolvimento, ponte, prancha) pela nova.
+  if (plan2cache.some(e => e.id === 'p2-extensora')) {
     plan2cache = buildPlan2Defaults();
     await storage.set('exercisesFlat2_' + currentUser, plan2cache);
   }
